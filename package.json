@@ -1,14 +1,17 @@
 {
 	"name": "blog",
+	"private": true,
 	"license": "MIT",
 	"author": "Masaya Taniguchi",
 	"type": "module",
 	"scripts": {
 		"dev": "vite",
 		"build:og": "node scripts/generate-og-images.js",
-		"build": "npm run build:og && vite-ssg build",
+		"build": "bun run build:og && vite-ssg build",
 		"preview": "vite preview",
-		"test": "vitest",
+		"test": "vitest run",
+		"test:watch": "vitest",
+		"check": "bun run lint && bun run test && bun run typecheck",
 		"typecheck": "tsc",
 		"lint": "oxlint && oxfmt --check",
 		"lint:fix": "oxlint --fix && oxfmt"
@@ -28,6 +31,7 @@
 		"unplugin-vue-markdown": "^29.2.0",
 		"unplugin-vue-router": "^0.19.1",
 		"vite": "^7.3.0",
+		"vue": "^3.5.26",
 		"vue-router": "^4.6.4"
 	},
 	"devDependencies": {
@@ -37,5 +41,6 @@
 		"oxlint": "^1.34.0",
 		"vite-ssg": "^28.2.2",
 		"vitest": "^4.0.16"
-	}
+	},
+	"packageManager": "bun@1.3.14"
 }
