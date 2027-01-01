@@ -1,0 +1,42 @@
+name: Check
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  blog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      - run: bun install --frozen-lockfile
+      - run: bun run check
+      - run: bun run build
+      - name: Verify static output
+        run: |
+          test -s dist/index.html
+          test -s dist/og/default.png
+          for post in src/pages/*.md; do
+            [ -f "$post" ] || continue
+            slug=$(basename "$post" .md)
+            test -s "dist/$slug.html" || test -s "dist/$slug/index.html"
+            test -s "dist/og/$slug.png"
+          done
