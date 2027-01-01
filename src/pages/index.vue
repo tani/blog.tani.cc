@@ -47,7 +47,7 @@ const pages = computed(() =>
 		.filter((r) => r.path !== "/" && r.path !== "/index")
 		.map((r) => {
 			const slug = r.path.replace(/^\//, "");
-			const fm = modules[`./${slug}.md`];
+			const fm = modules[`./${slug}.md`] ?? r.meta?.frontmatter;
 			return {
 				path: r.path,
 				title: fm?.title || (r.name as string) || slug,

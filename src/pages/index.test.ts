@@ -44,12 +44,9 @@ it("lists posts by date", async () => {
 	const wrapper = mount(Index, { global: { plugins: [router] } });
 	await router.isReady();
 	await wrapper.vm.$nextTick();
-	const text = wrapper.text();
-
-	expect(text).toContain("Hello World");
-	expect(text).toContain("2025-01-01");
-	expect(text).toContain("Math Notes");
-	expect(text).toContain("2025-02-01");
-	expect(text).toContain("MLG60 Report");
-	expect(text).toContain("2025-12-19");
+	expect(wrapper.findAll("li").map((item) => item.text())).toEqual([
+		"MLG60 Report2025-12-19",
+		"Math Notes2025-02-01",
+		"Hello World2025-01-01",
+	]);
 });
